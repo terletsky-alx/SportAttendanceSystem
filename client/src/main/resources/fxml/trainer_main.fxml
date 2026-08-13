@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sport.client.controller.TrainerMainController"
+            styleClass="root" prefWidth="1100" prefHeight="720">
+
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="20">
+            <Label fx:id="welcomeLabel" text="Добро пожаловать, Тренер!"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Выйти" styleClass="secondary-button" onAction="#onLogout"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox fx:id="sideMenu" styleClass="side-menu" spacing="4" prefWidth="220">
+            <padding><Insets top="20" right="6" bottom="20" left="6"/></padding>
+            <Button text="👤 Мой профиль" maxWidth="Infinity" onAction="#showProfile"/>
+            <Button text="✓ Отметить посещаемость" maxWidth="Infinity" onAction="#showAttendance"/>
+            <Button text="📊 Статистика нагрузок" maxWidth="Infinity" onAction="#showStatistics"/>
+            <Button text="📅 Расписание" maxWidth="Infinity" onAction="#showSchedule"/>
+            <Button text="👥 Мои группы" maxWidth="Infinity" onAction="#showGroups"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentPane">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+        </StackPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.sport.client.controller.RegisterController"
+           prefWidth="640" prefHeight="640" styleClass="root">
+    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+        <VBox alignment="TOP_CENTER" spacing="14">
+            <padding><Insets top="30" right="20" bottom="30" left="20"/></padding>
+
+            <VBox styleClass="card" spacing="12" maxWidth="540">
+                <Label text="Регистрация" styleClass="title-label"/>
+                <Label text="Создайте новый аккаунт" styleClass="subtitle-label"/>
+
+                <GridPane hgap="14" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="ЛОГИН"/>
+                        <TextField fx:id="usernameField" promptText="Логин"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="РОЛЬ"/>
+                        <ComboBox fx:id="roleCombo" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="ПАРОЛЬ"/>
+                        <PasswordField fx:id="passwordField" promptText="Пароль"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label text="ПОДТВЕРДИТЕ ПАРОЛЬ"/>
+                        <PasswordField fx:id="passwordConfirmField" promptText="Повторите пароль"/>
+                    </VBox>
+
+                    <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2">
+                        <Label text="ПОЛНОЕ ИМЯ"/>
+                        <TextField fx:id="fullNameField" promptText="Фамилия Имя Отчество"/>
+                    </VBox>
+
+                    <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                        <Label text="EMAIL"/>
+                        <TextField fx:id="emailField" promptText="user@example.com"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                        <Label text="ТЕЛЕФОН"/>
+                        <TextField fx:id="phoneField" promptText="+375..."/>
+                    </VBox>
+
+                    <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="4" GridPane.columnSpan="2">
+                        <Label text="ДАТА РОЖДЕНИЯ"/>
+                        <DatePicker fx:id="birthDatePicker" maxWidth="Infinity"/>
+                    </VBox>
+                </GridPane>
+
+                <Label fx:id="errorLabel" styleClass="error-label" visible="false" managed="false"/>
+
+                <Button text="Зарегистрироваться" styleClass="primary-button"
+                        maxWidth="Infinity" onAction="#onRegister"/>
+                <Hyperlink text="Уже есть аккаунт? Войти" onAction="#onShowLogin"/>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</StackPane>

@@ -1,0 +1,458 @@
+/* /* ================================================
+   PREMIUM DARK THEME — СТИЛЬ СОВРЕМЕННЫХ WEB-APPLICATIONS
+   ================================================ */
+.root {
+    -fx-font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    -fx-font-size: 14px;
+    
+    /* Цветовая палитра "Deep Space Black" */
+    -bg-main: #09090b;          /* Истинный темный фон */
+    -bg-sidebar: #0c0c0e;       /* Изолированный фон боковой панели */
+    -bg-card: #141417;          /* Фон карточек и таблиц */
+    -bg-input: #18181b;         /* Текстовые поля */
+    
+    /* Акцентные цвета (Modern Neon Blue & Emerald) */
+    -accent: #2563eb;           /* Насыщенный синий */
+    -accent-hover: #3b82f6;     /* Яркий синий при наведении */
+    -success: #10b981;          /* Изумрудно-зеленый */
+    -success-hover: #059669;
+    -danger: #f43f5e;           /* Мягкий неоново-красный */
+    
+    /* Текстовая иерархия */
+    -text-pure: #ffffff;
+    -text-main: #f4f4f5;        /* Основной текст (высокая читаемость) */
+    -text-muted: #71717a;       /* Второстепенный текст (подписи, шапки) */
+    -text-link: #60a5fa;        /* Ссылки */
+    
+    /* Границы и разделители */
+    -border-smooth: rgba(255, 255, 255, 0.06); 
+    -border-focus: rgba(37, 99, 235, 0.6);
+    
+    -fx-background-color: -bg-main;
+}
+
+/* ========== ГЛОБАЛЬНЫЕ ТЕКСТЫ ========== */
+.label {
+    -fx-text-fill: -text-main;
+}
+.title-label {
+    -fx-font-size: 26px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -text-pure;
+    -fx-letter-spacing: -0.5px;
+}
+.subtitle-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -text-pure;
+}
+
+/* ========== TOP BAR (ВЕРХНЯЯ ПАНЕЛЬ) ========== */
+.top-bar {
+    -fx-background-color: #0c0c0e;
+    -fx-border-color: transparent transparent -border-smooth transparent;
+    -fx-border-width: 1;
+    -fx-padding: 16 24;
+}
+.top-bar .label {
+    -fx-font-weight: 600;
+    -fx-font-size: 15px;
+    -fx-text-fill: -text-pure;
+}
+.top-bar .button {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-text-fill: -text-main;
+    -fx-border-color: -border-smooth;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-weight: 600;
+    -fx-padding: 8 16;
+}
+.top-bar .button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-text-fill: -text-pure;
+}
+
+/* ========== SIDEBAR (БОКОВАЯ ПАНЕЛЬ) ========== */
+.side-menu {
+    -fx-background-color: -bg-sidebar;
+    -fx-border-color: transparent -border-smooth transparent transparent;
+    -fx-border-width: 1;
+    -fx-padding: 24 12;
+    -fx-spacing: 4;
+}
+.side-menu .button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-muted;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 14;
+    -fx-background-radius: 6;
+    -fx-font-weight: 500;
+    -fx-transition: all 0.2s ease-in-out;
+}
+.side-menu .button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.03);
+    -fx-text-fill: -text-main;
+}
+/* Активный пункт меню с легким неоновым свечением */
+.side-menu .button:selected,
+.side-menu .button.active {
+    -fx-background-color: rgba(37, 99, 235, 0.1);
+    -fx-text-fill: #93c5fd;
+    -fx-border-color: rgba(37, 99, 235, 0.2);
+    -fx-border-radius: 6;
+    -fx-font-weight: 600;
+}
+
+/* ========== ПОЛЯ ВВОДА И ПОИСК ========== */
+.text-field, .combo-box {
+    -fx-background-color: -bg-input;
+    -fx-text-fill: -text-main;
+    -fx-border-color: -border-smooth;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 10 14;
+}
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: -accent;
+    -fx-effect: dropshadow(two-pass-box, rgba(37, 99, 235, 0.15), 8, 0.5, 0, 0);
+}
+.text-field::placeholder {
+    -fx-text-fill: #52525b;
+}
+
+/* ========== КАРТОЧКИ СТАТИСТИКИ ========== */
+.stat-card {
+    -fx-background-color: -bg-card;
+    -fx-border-color: -border-smooth;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 4);
+}
+.stat-card .stat-title {
+    -fx-text-fill: -text-muted;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-transform: uppercase;
+}
+.stat-card .stat-value {
+    -fx-text-fill: -text-pure;
+    -fx-font-size: 32px;
+    -fx-font-weight: 700;
+    -fx-letter-spacing: -1px;
+}
+
+/* ========== ТАБЛИЦЫ (TABLE VIEW) ========== */
+.table-view {
+    -fx-background-color: -bg-card;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: -border-smooth;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 12, 0, 0, 6);
+}
+/* Шапка */
+.table-view .column-header-background {
+    -fx-background-color: #1a1a1e;
+    -fx-background-radius: 10 10 0 0;
+    -fx-border-color: transparent transparent -border-smooth transparent;
+}
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 48px;
+}
+.table-view .column-header .label {
+    -fx-text-fill: -text-muted;
+    -fx-font-weight: 600;
+    -fx-font-size: 12px;
+}
+/* Строки */
+.table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -border-smooth transparent;
+    -fx-size: 48px;
+}
+.table-row-cell:filled:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.02);
+}
+.table-row-cell:filled:selected {
+    -fx-background-color: rgba(37, 99, 235, 0.08);
+}
+.table-cell {
+    -fx-text-fill: -text-main;
+    -fx-padding: 0 16;
+}
+
+/* Синий стиль для некоторых таблиц (подаче заявок) */
+.blue-header-table .column-header-background {
+    -fx-background-color: rgba(37, 99, 235, 0.1);
+}
+.blue-header-table .column-header .label {
+    -fx-text-fill: #93c5fd;
+}
+
+/* ========== БЕЙДЖИ РОЛЕЙ ========== */
+.role-badge {
+    -fx-background-radius: 20; /* Округлые аккуратные пилюли */
+    -fx-padding: 4 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-alignment: CENTER;
+}
+.role-athlete {
+    -fx-background-color: rgba(59, 130, 246, 0.1);
+    -fx-text-fill: #60a5fa;
+    -fx-border-color: rgba(59, 130, 246, 0.2);
+    -fx-border-radius: 20;
+}
+.role-coach {
+    -fx-background-color: rgba(16, 185, 129, 0.1);
+    -fx-text-fill: #34d399;
+    -fx-border-color: rgba(16, 185, 129, 0.2);
+    -fx-border-radius: 20;
+}
+.role-admin {
+    -fx-background-color: rgba(168, 85, 247, 0.1);
+    -fx-text-fill: #c084fc;
+    -fx-border-color: rgba(168, 85, 247, 0.2);
+    -fx-border-radius: 20;
+}
+
+/* ========== СОВРЕМЕННЫЕ КНОПКИ ДЕЙСТВИЙ ========== */
+.button.success-button {
+    -fx-background-color: -success;
+    -fx-text-fill: -text-pure;
+    -fx-background-radius: 8;
+    -fx-font-weight: 600;
+    -fx-padding: 10 20;
+}
+.button.success-button:hover {
+    -fx-background-color: -success-hover;
+}
+
+/* Ссылка "Показать все" */
+.hyperlink-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-link;
+    -fx-font-weight: 600;
+}
+.hyperlink-button:hover {
+    -fx-text-fill: -accent-hover;
+    -fx-underline: true;
+}
+
+/* ========== ПАГИНАЦИЯ ========== */
+.pagination .control-box .button, 
+.pagination .control-box .toggle-button {
+    -fx-background-color: -bg-card;
+    -fx-border-color: -border-smooth;
+    -fx-text-fill: -text-main;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 6 12;
+}
+.pagination .control-box .toggle-button:selected {
+    -fx-background-color: -accent;
+    -fx-border-color: -accent;
+    -fx-text-fill: -text-pure;
+    -fx-font-weight: 700;
+} */
+/* ================================================
+   PREMIUM DARK THEME — Modern Deep Space
+   ================================================ */
+
+.root,
+.scene,
+.pane,
+.anchor-pane,
+.vbox,
+.hbox,
+.border-pane,
+.grid-pane,
+.stack-pane,
+.dialog-pane,
+.dialog {
+    -fx-background-color: #09090b !important;
+    -fx-background: #09090b !important;
+}
+
+/* Основные цвета */
+.root {
+    -fx-font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    -fx-font-size: 14px;
+    
+    /* Цветовая палитра */
+    -bg-main: #09090b;
+    -bg-sidebar: #0c0c0e;
+    -bg-card: #141417;
+    -bg-input: #18181b;
+    
+    -accent: #2563eb;
+    -accent-hover: #3b82f6;
+    -success: #10b981;
+    -danger: #f43f5e;
+    
+    -text-pure: #ffffff;
+    -text-main: #f4f4f5;
+    -text-muted: #71717a;
+    -text-link: #60a5fa;
+    
+    -border-smooth: rgba(255, 255, 255, 0.06);
+    -border-focus: rgba(37, 99, 235, 0.6);
+    
+    -fx-background-color: -bg-main;
+}
+
+/* ========== ГЛОБАЛЬНЫЕ КОНТЕЙНЕРЫ ========== */
+.pane, .anchor-pane, .vbox, .hbox, .stack-pane {
+    -fx-background-color: transparent !important;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+.scroll-pane .viewport {
+    -fx-background-color: #09090b;
+}
+
+/* ========== ТЕКСТ ========== */
+.label, .text {
+    -fx-text-fill: -text-main;
+}
+
+.title-label {
+    -fx-font-size: 26px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -text-pure;
+    -fx-letter-spacing: -0.5px;
+}
+
+.subtitle-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -text-pure;
+}
+
+/* ========== ПОЛЯ ВВОДА ========== */
+.text-field,
+.password-field,
+.combo-box {
+    -fx-background-color: -bg-input;
+    -fx-text-fill: -text-main;
+    -fx-border-color: -border-smooth;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 10 14;
+}
+
+.text-field:focused,
+.password-field:focused,
+.combo-box:focused {
+    -fx-border-color: -accent;
+    -fx-effect: dropshadow(two-pass-box, rgba(37, 99, 235, 0.25), 8, 0.5, 0, 0);
+}
+
+.text-field::placeholder,
+.password-field::placeholder {
+    -fx-text-fill: #52525b;
+}
+
+/* ========== КНОПКИ ========== */
+.button {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-text-fill: -text-main;
+    -fx-border-color: -border-smooth;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-weight: 600;
+    -fx-padding: 10 20;
+}
+
+.button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-text-fill: -text-pure;
+}
+
+.success-button {
+    -fx-background-color: -success;
+    -fx-text-fill: white;
+}
+
+.success-button:hover {
+    -fx-background-color: #059669;
+}
+
+/* Кнопка регистрации */
+.button:default {
+    -fx-background-color: -accent;
+    -fx-text-fill: white;
+}
+
+.button:default:hover {
+    -fx-background-color: -accent-hover;
+}
+
+/* ========== TOP BAR ========== */
+.top-bar {
+    -fx-background-color: #0c0c0e;
+    -fx-border-color: transparent transparent -border-smooth transparent;
+    -fx-border-width: 1;
+    -fx-padding: 16 24;
+}
+
+/* ========== SIDEBAR ========== */
+.side-menu .button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-muted;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 14;
+    -fx-background-radius: 6;
+}
+
+.side-menu .button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.03);
+    -fx-text-fill: -text-main;
+}
+
+.side-menu .button:selected,
+.side-menu .button.active {
+    -fx-background-color: rgba(37, 99, 235, 0.12);
+    -fx-text-fill: #93c5fd;
+    -fx-font-weight: 600;
+}
+
+/* ========== ТАБЛИЦЫ ========== */
+.table-view {
+    -fx-background-color: -bg-card;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: -border-smooth;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #1a1a1e;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -text-muted;
+    -fx-font-weight: 600;
+}
+
+/* ========== БЕЙДЖИ ========== */
+.role-badge {
+    -fx-background-radius: 20;
+    -fx-padding: 4 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+}
+
+/* ========== ПРОЧИЕ ========== */
+.hyperlink-button {
+    -fx-text-fill: -text-link;
+}
+
+.hyperlink-button:hover {
+    -fx-underline: true;
+    -fx-text-fill: -accent-hover;
+}

@@ -1,0 +1,36 @@
+# Maven
+target/
+**/target/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# VS Code
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+# Eclipse
+.metadata
+bin/
+.apt_generated/
+.apt_generated_test/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Local config overrides
+config.local.properties

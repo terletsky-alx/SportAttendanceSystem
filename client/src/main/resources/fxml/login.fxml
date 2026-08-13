@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.sport.client.controller.LoginController"
+           prefWidth="480" prefHeight="540" styleClass="root">
+    <VBox alignment="CENTER" spacing="14">
+        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+        <VBox styleClass="card" spacing="14" maxWidth="380">
+            <Label text="Добро пожаловать!" styleClass="title-label"/>
+            <Label text="Войдите в свой аккаунт" styleClass="subtitle-label"/>
+
+            <VBox spacing="6">
+                <Label text="Логин"/>
+                <TextField fx:id="usernameField" promptText="Введите логин"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Пароль"/>
+                <PasswordField fx:id="passwordField" promptText="Введите пароль"/>
+            </VBox>
+
+            <Label fx:id="errorLabel" styleClass="error-label" visible="false" managed="false"/>
+
+            <Button fx:id="loginButton" text="Войти" styleClass="primary-button"
+                    maxWidth="Infinity" onAction="#onLogin"/>
+
+            <Hyperlink fx:id="registerLink" text="Ещё нет аккаунта? Зарегистрироваться"
+                       onAction="#onShowRegister"/>
+        </VBox>
+    </VBox>
+</StackPane>
